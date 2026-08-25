@@ -259,12 +259,12 @@ class AccessibleCaptcha
             $new_id = $rs instanceof MetaRecord ? $rs->cardinal() : 0;
             $new_id++;
 
-            $hash            = $this->getHash();
-            $cur             = App::db()->con()->openCursor($this->table_hash);
-            $cur->captcha_id = $id;
-            $cur->id         = $new_id;
-            $cur->timestamp  = gmdate('Y-m-d H:i:s');
-            $cur->hash       = $hash;
+            $hash = $this->getHash();
+            $cur  = App::db()->con()->openCursor($this->table_hash);
+            $cur->setIntField('captcha_id', $id);
+            $cur->setIntField('id', $new_id);
+            $cur->setStrField('timestamp', gmdate('Y-m-d H:i:s'));
+            $cur->setStrField('hash', $hash);
 
             $cur->insert();
 
@@ -376,11 +376,11 @@ class AccessibleCaptcha
         $id++;
 
         // Insert the new question
-        $cur           = App::db()->con()->openCursor($this->table);
-        $cur->id       = $id;
-        $cur->question = $question;
-        $cur->answer   = $answer;
-        $cur->blog_id  = $blog_id;
+        $cur = App::db()->con()->openCursor($this->table);
+        $cur->setIntField('id', $id);
+        $cur->setStrField('question', $question);
+        $cur->setStrField('answer', $answer);
+        $cur->setStrField('blog_id', $blog_id);
         $cur->insert();
     }
 

@@ -25,8 +25,14 @@ use Exception;
 
 class AccessibleCaptcha
 {
+    /**
+     * @var string CAPTCHA_TABLE_NAME
+     */
     public const CAPTCHA_TABLE_NAME = 'captcha';
 
+    /**
+     * @var string CAPTCHA_HASH_TABLE_NAME
+     */
     public const CAPTCHA_HASH_TABLE_NAME = 'captcha_hash';
 
     private readonly string $table;

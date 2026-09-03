@@ -40,25 +40,25 @@ class BackendBehaviors
         return '';
     }
 
-    public static function exportFull(FlatExport $exp): string
+    public static function exportFull(FlatExport $flatExport): string
     {
-        $exp->exportTable(AccessibleCaptcha::CAPTCHA_TABLE_NAME);
+        $flatExport->exportTable(AccessibleCaptcha::CAPTCHA_TABLE_NAME);
 
         return '';
     }
 
-    public static function exportSingle(FlatExport $exp, string $blog_id): string
+    public static function exportSingle(FlatExport $flatExport, string $blog_id): string
     {
-        $sql = new SelectStatement();
-        $sql
+        $selectStatement = new SelectStatement();
+        $selectStatement
             ->column('*')
             ->from(App::db()->con()->prefix() . AccessibleCaptcha::CAPTCHA_TABLE_NAME)
-            ->where('blog_id = ' . $sql->quote($blog_id))
+            ->where('blog_id = ' . $selectStatement->quote($blog_id))
         ;
 
-        $exp->export(
+        $flatExport->export(
             AccessibleCaptcha::CAPTCHA_TABLE_NAME,
-            $sql->statement()
+            $selectStatement->statement()
         );
 
         return '';

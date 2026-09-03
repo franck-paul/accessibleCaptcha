@@ -97,19 +97,19 @@ class AccessibleCaptcha
      */
     public function getQuestionForHash(string $hash): array
     {
-        $sql = new SelectStatement();
-        $sql
+        $selectStatement = new SelectStatement();
+        $selectStatement
             ->from([
-                $sql->as($this->table, 'C'),
-                $sql->as($this->table_hash, 'H'),
+                $selectStatement->as($this->table, 'C'),
+                $selectStatement->as($this->table_hash, 'H'),
             ])
             ->columns([
-                $sql->as('C.id', 'id'),
-                $sql->as('C.question', 'question')])
-            ->where('H.hash = ' . $sql->quote($hash))
+                $selectStatement->as('C.id', 'id'),
+                $selectStatement->as('C.question', 'question')])
+            ->where('H.hash = ' . $selectStatement->quote($hash))
             ->and('H.captcha_id = C.id');
 
-        $rs = $sql->select() ?? MetaRecord::newFromArray([]);
+        $rs = $selectStatement->select() ?? MetaRecord::newFromArray([]);
 
         $id       = 0;
         $question = '';
@@ -154,19 +154,19 @@ class AccessibleCaptcha
      */
     private function getQuestionInOrder(string $blog_id, int $nb): array
     {
-        $sql = new SelectStatement();
-        $sql
+        $selectStatement = new SelectStatement();
+        $selectStatement
             ->columns([
                 'id',
                 'question',
             ])
             ->from($this->table)
-            ->where('blog_id = ' . $sql->quote($blog_id))
+            ->where('blog_id = ' . $selectStatement->quote($blog_id))
             ->order('id ASC')
             ->limit([$nb, 1])
         ;
 
-        $rs = $sql->select() ?? MetaRecord::newFromArray([]);
+        $rs = $selectStatement->select() ?? MetaRecord::newFromArray([]);
 
         $id       = 0;
         $question = '';
@@ -194,19 +194,19 @@ class AccessibleCaptcha
         }
 
         // Vérifions que la réponse est correcte
-        $sql = new SelectStatement();
-        $sql
+        $selectStatement = new SelectStatement();
+        $selectStatement
             ->from([
-                $sql->as($this->table, 'C'),
-                $sql->as($this->table_hash, 'H'),
+                $selectStatement->as($this->table, 'C'),
+                $selectStatement->as($this->table_hash, 'H'),
             ])
-            ->column($sql->count('C.id'))
-            ->where('H.hash = ' . $sql->quote($hash))
+            ->column($selectStatement->count('C.id'))
+            ->where('H.hash = ' . $selectStatement->quote($hash))
             ->and('H.captcha_id = C.id')
-            ->and('C.answer = ' . $sql->quote($answer))
+            ->and('C.answer = ' . $selectStatement->quote($answer))
         ;
 
-        $rs = $sql->select();
+        $rs = $selectStatement->select();
         if ($rs) {
             return $rs->cardinal() > 0;
         }
@@ -229,11 +229,11 @@ class AccessibleCaptcha
         $expired_timestamp = gmmktime((int) gmdate('H'), (int) gmdate('i') - self::$hash_ttl_min);
         $expired_datetime  = gmdate('Y-m-d H:i:s', $expired_timestamp === false ? null : $expired_timestamp);
 
-        $sql = new DeleteStatement();
-        $sql
+        $deleteStatement = new DeleteStatement();
+        $deleteStatement
             ->from($this->table_hash)
-            ->where('hash = ' . $sql->quote($hash))
-            ->or('timestamp < ' . $sql->quote($expired_datetime))
+            ->where('hash = ' . $deleteStatement->quote($hash))
+            ->or('timestamp < ' . $deleteStatement->quote($expired_datetime))
             ->delete()
         ;
 
@@ -255,13 +255,13 @@ class AccessibleCaptcha
 
         try {
             // Get a new id
-            $sql = new SelectStatement();
-            $sql
-                ->column($sql->max('id'))
+            $selectStatement = new SelectStatement();
+            $selectStatement
+                ->column($selectStatement->max('id'))
                 ->from($this->table_hash)
             ;
 
-            $rs     = $sql->select();
+            $rs     = $selectStatement->select();
             $new_id = $rs instanceof MetaRecord ? $rs->cardinal() : 0;
             $new_id++;
 
@@ -304,13 +304,13 @@ class AccessibleCaptcha
      */
     private function getCountQuestions(string $blog_id): int
     {
-        $sql = new SelectStatement();
-        $sql
-            ->column($sql->count('id'))
+        $selectStatement = new SelectStatement();
+        $selectStatement
+            ->column($selectStatement->count('id'))
             ->from($this->table)
-            ->where('blog_id = ' . $sql->quote($blog_id))
+            ->where('blog_id = ' . $selectStatement->quote($blog_id))
         ;
-        $rs = $sql->select();
+        $rs = $selectStatement->select();
 
         return $rs instanceof MetaRecord ? $rs->cardinal() : 0;
     }
@@ -346,10 +346,10 @@ class AccessibleCaptcha
     public function initQuestions(string $blog_id): void
     {
         // On supprime tout
-        $sql = new DeleteStatement();
-        $sql
+        $deleteStatement = new DeleteStatement();
+        $deleteStatement
             ->from($this->table)
-            ->where('blog_id = ' . $sql->quote($blog_id))
+            ->where('blog_id = ' . $deleteStatement->quote($blog_id))
             ->delete()
         ;
 
@@ -371,13 +371,13 @@ class AccessibleCaptcha
     public function addQuestion(string $blog_id, string $question, string $answer): void
     {
         // Get a new id
-        $sql = new SelectStatement();
-        $sql
-            ->column($sql->max('id'))
+        $selectStatement = new SelectStatement();
+        $selectStatement
+            ->column($selectStatement->max('id'))
             ->from($this->table)
         ;
 
-        $rs = $sql->select();
+        $rs = $selectStatement->select();
         $id = $rs instanceof MetaRecord ? $rs->cardinal() : 0;
         $id++;
 
@@ -399,18 +399,18 @@ class AccessibleCaptcha
      */
     public function getAllQuestions(string $blog_id): array
     {
-        $sql = new SelectStatement();
-        $sql
+        $selectStatement = new SelectStatement();
+        $selectStatement
             ->columns([
                 'id',
                 'question',
                 'answer',
             ])
             ->from($this->table)
-            ->where('blog_id = ' . $sql->quote($blog_id))
+            ->where('blog_id = ' . $selectStatement->quote($blog_id))
         ;
 
-        $rs     = $sql->select();
+        $rs     = $selectStatement->select();
         $result = [];
         if ($rs) {
             while ($rs->fetch()) {
@@ -433,11 +433,11 @@ class AccessibleCaptcha
      */
     public function removeQuestions(string $blog_id, array $arr_ids): void
     {
-        $sql = new DeleteStatement();
-        $sql
+        $deleteStatement = new DeleteStatement();
+        $deleteStatement
             ->from($this->table)
-            ->where('blog_id = ' . $sql->quote($blog_id))
-            ->and('id ' . $sql->in($arr_ids, 'int'))
+            ->where('blog_id = ' . $deleteStatement->quote($blog_id))
+            ->and('id ' . $deleteStatement->in($arr_ids, 'int'))
             ->delete()
         ;
     }

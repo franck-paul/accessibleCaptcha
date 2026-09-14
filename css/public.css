@@ -4,10 +4,10 @@ p.field.captcha-field {
   flex-direction: row;
   align-items: flex-end;
   & label {
-    width: auto;
-    text-align: left;
+    inline-size: auto;
+    text-align: start;
   }
   & input {
-    height: fit-content;
+    block-size: fit-content;
   }
 }

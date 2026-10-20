@@ -61,16 +61,16 @@ class AntispamFilterAccessibleCaptcha extends SpamFilter
      * Your filter should also fill $status variable with its own information if
      * comment is a spam.
      *
-     * @param      string  $type     The comment type (comment / trackback)
-     * @param      string  $author   The comment author
-     * @param      string  $email    The comment author email
-     * @param      string  $site     The comment author site
-     * @param      string  $ip       The comment author IP
-     * @param      string  $content  The comment content
-     * @param      int     $post_id  The comment post_id
-     * @param      string  $status   The comment status
+     * @param      string  $type      The comment type (comment / trackback)
+     * @param      ?string  $author   The comment author
+     * @param      ?string  $email    The comment author email
+     * @param      ?string  $site     The comment author site
+     * @param      ?string  $ip       The comment author IP
+     * @param      ?string  $content  The comment content
+     * @param      ?int     $post_id  The comment post_id
+     * @param      string  $status    The comment status
      */
-    public function isSpam($type, $author, $email, $site, $ip, $content, $post_id, &$status): ?bool
+    public function isSpam(string $type, ?string $author, ?string $email, ?string $site, ?string $ip, ?string $content, ?int $post_id, string &$status): ?bool
     {
         if (!My::checkContext(My::FRONTEND)) {
             // Only available on frontend context

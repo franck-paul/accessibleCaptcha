@@ -1,9 +1,9 @@
 # accessibleCaptcha
 
-[![Release](https://img.shields.io/github/v/release/franck-paul/antiflood)](https://github.com/franck-paul/antiflood/releases)
-[![Date](https://img.shields.io/github/release-date/franck-paul/antiflood)](https://github.com/franck-paul/antiflood/releases)
-[![Issues](https://img.shields.io/github/issues/franck-paul/antiflood)](https://github.com/franck-paul/antiflood/issues)
-[![License](https://img.shields.io/github/license/franck-paul/antiflood)](https://github.com/franck-paul/antiflood/blob/master/LICENSE)
+[![Release](https://img.shields.io/github/v/release/franck-paul/accessibleCaptcha)](https://github.com/franck-paul/accessibleCaptcha/releases)
+[![Date](https://img.shields.io/github/release-date/franck-paul/accessibleCaptcha)](https://github.com/franck-paul/accessibleCaptcha/releases)
+[![Issues](https://img.shields.io/github/issues/franck-paul/accessibleCaptcha)](https://github.com/franck-paul/accessibleCaptcha/issues)
+[![License](https://img.shields.io/github/license/franck-paul/accessibleCaptcha)](https://github.com/franck-paul/accessibleCaptcha/blob/main/LICENSE)
 
 ## Origine
 

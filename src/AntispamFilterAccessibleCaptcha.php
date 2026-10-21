@@ -153,7 +153,10 @@ class AntispamFilterAccessibleCaptcha extends SpamFilter
 
         // Suppression de questions
         if (!empty($_POST['c_d_questions']) && is_array($_POST['c_d_questions'])) {
-            $ids = array_filter(array_map(fn ($item): int => is_numeric($item) ? (int) $item : 0, $_POST['c_d_questions']));
+            $ids = array_filter(
+                array_map(fn ($item): int => is_numeric($item) ? (int) $item : 0, $_POST['c_d_questions']),
+                fn ($v): bool => !empty($v)
+            );
             $accessibleCaptcha->removeQuestions(App::blog()->id(), $ids);
 
             App::backend()->notices()->addSuccessNotice(__('Questions have been successfully removed.'));

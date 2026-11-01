@@ -113,7 +113,7 @@ class AccessibleCaptcha
 
         $id       = 0;
         $question = '';
-        if ($rs->count()) {
+        if ($rs->count() > 0) {
             $id       = $rs->intField('id');
             $question = $rs->strField('question');
         }
@@ -170,7 +170,7 @@ class AccessibleCaptcha
 
         $id       = 0;
         $question = '';
-        if ($rs->count()) {
+        if ($rs->count() > 0) {
             $id       = $rs->intField('id');
             $question = $rs->strField('question');
         }
@@ -207,7 +207,7 @@ class AccessibleCaptcha
         ;
 
         $rs = $selectStatement->select();
-        if ($rs) {
+        if ($rs instanceof MetaRecord) {
             return $rs->cardinal() > 0;
         }
 
@@ -412,7 +412,7 @@ class AccessibleCaptcha
 
         $rs     = $selectStatement->select();
         $result = [];
-        if ($rs) {
+        if ($rs instanceof MetaRecord) {
             while ($rs->fetch()) {
                 $result[] = [
                     'id'       => $rs->intField('id'),

@@ -174,7 +174,7 @@ class AntispamFilterAccessibleCaptcha extends SpamFilter
         // Assez joué, maintenant on affiche
 
         // Formulaire d'ajout de question
-        $res = (new Form('accessible-captcha-add'))
+        $res = (new Form('gui_filter_accessible-captcha-add'))
             ->action($url)
             ->method('post')
             ->fields([

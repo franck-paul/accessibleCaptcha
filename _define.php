@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Accessible Captcha',
         'This is an accessible captcha',
         'Julien Wajsberg',
-        '7.0',
+        '7.1',
         [
-            'date'        => '2026-11-08T10:07:30+0100',
+            'date'        => '2026-12-19T10:42:25+0100',
             'requires'    => [['core', '2.40']],
             'permissions' => 'My',
             'priority'    => 200,
